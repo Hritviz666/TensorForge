@@ -28,12 +28,49 @@ if(BUILD_TESTING)
     )
 
     target_link_libraries(tensorforge_lexer_tests
-        PRIVATE
-        GTest::gtest_main
+        PRIVATE GTest::gtest_main
+    )
+
+    add_executable(tensorforge_parser_tests
+        src/lexer/Token.cpp
+        src/lexer/Lexer.cpp
+        src/parser/Parser.cpp
+        tests/parser/ParserTests.cpp
+    )
+
+    target_link_libraries(tensorforge_parser_tests
+        PRIVATE GTest::gtest_main
+    )
+
+    add_executable(tensorforge_semantic_tests
+        src/lexer/Token.cpp
+        src/lexer/Lexer.cpp
+        src/parser/Parser.cpp
+        src/semantic/Semantic.cpp
+        tests/semantic/SemanticTests.cpp
+    )
+
+    target_link_libraries(tensorforge_semantic_tests
+        PRIVATE GTest::gtest_main
+    )
+
+    add_executable(tensorforge_ir_tests
+        src/lexer/Token.cpp
+        src/lexer/Lexer.cpp
+        src/parser/Parser.cpp
+        src/ir/IR.cpp
+        tests/ir/IRTests.cpp
+    )
+
+    target_link_libraries(tensorforge_ir_tests
+        PRIVATE GTest::gtest_main
     )
 
     include(GoogleTest)
 
     gtest_discover_tests(tensorforge_lexer_tests)
+    gtest_discover_tests(tensorforge_parser_tests)
+    gtest_discover_tests(tensorforge_semantic_tests)
+    gtest_discover_tests(tensorforge_ir_tests)
 
 endif()
