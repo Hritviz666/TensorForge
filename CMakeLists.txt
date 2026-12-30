@@ -27,9 +27,7 @@ if(BUILD_TESTING)
         tests/lexer/LexerTests.cpp
     )
 
-    target_link_libraries(tensorforge_lexer_tests
-        PRIVATE GTest::gtest_main
-    )
+    target_link_libraries(tensorforge_lexer_tests PRIVATE GTest::gtest_main)
 
     add_executable(tensorforge_parser_tests
         src/lexer/Token.cpp
@@ -38,9 +36,7 @@ if(BUILD_TESTING)
         tests/parser/ParserTests.cpp
     )
 
-    target_link_libraries(tensorforge_parser_tests
-        PRIVATE GTest::gtest_main
-    )
+    target_link_libraries(tensorforge_parser_tests PRIVATE GTest::gtest_main)
 
     add_executable(tensorforge_semantic_tests
         src/lexer/Token.cpp
@@ -50,9 +46,7 @@ if(BUILD_TESTING)
         tests/semantic/SemanticTests.cpp
     )
 
-    target_link_libraries(tensorforge_semantic_tests
-        PRIVATE GTest::gtest_main
-    )
+    target_link_libraries(tensorforge_semantic_tests PRIVATE GTest::gtest_main)
 
     add_executable(tensorforge_ir_tests
         src/lexer/Token.cpp
@@ -62,9 +56,42 @@ if(BUILD_TESTING)
         tests/ir/IRTests.cpp
     )
 
-    target_link_libraries(tensorforge_ir_tests
-        PRIVATE GTest::gtest_main
+    target_link_libraries(tensorforge_ir_tests PRIVATE GTest::gtest_main)
+
+    add_executable(tensorforge_constant_folding_tests
+        src/lexer/Token.cpp
+        src/lexer/Lexer.cpp
+        src/parser/Parser.cpp
+        src/ir/IR.cpp
+        src/optimizer/Optimizer.cpp
+        src/optimizer/ConstantFolding.cpp
+        tests/optimizer/ConstantFoldingTests.cpp
     )
+
+    target_link_libraries(tensorforge_constant_folding_tests PRIVATE GTest::gtest_main)
+
+    add_executable(tensorforge_constant_propagation_tests
+        src/lexer/Token.cpp
+        src/lexer/Lexer.cpp
+        src/parser/Parser.cpp
+        src/ir/IR.cpp
+        src/optimizer/Optimizer.cpp
+        src/optimizer/ConstantPropagation.cpp
+        tests/optimizer/ConstantPropagationTests.cpp
+    )
+
+    target_link_libraries(tensorforge_constant_propagation_tests PRIVATE GTest::gtest_main)
+
+    add_executable(tensorforge_codegen_tests
+        src/lexer/Token.cpp
+        src/lexer/Lexer.cpp
+        src/parser/Parser.cpp
+        src/ir/IR.cpp
+        src/codegen/CppCodeGenerator.cpp
+        tests/codegen/CppCodeGeneratorTests.cpp
+    )
+
+    target_link_libraries(tensorforge_codegen_tests PRIVATE GTest::gtest_main)
 
     include(GoogleTest)
 
@@ -72,5 +99,8 @@ if(BUILD_TESTING)
     gtest_discover_tests(tensorforge_parser_tests)
     gtest_discover_tests(tensorforge_semantic_tests)
     gtest_discover_tests(tensorforge_ir_tests)
+    gtest_discover_tests(tensorforge_constant_folding_tests)
+    gtest_discover_tests(tensorforge_constant_propagation_tests)
+    gtest_discover_tests(tensorforge_codegen_tests)
 
 endif()
